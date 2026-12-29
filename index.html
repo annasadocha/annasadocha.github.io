@@ -124,7 +124,7 @@ figcaption{margin-top:12px;font-size:17px;line-height:1.45;color:var(--grey)}
 .node span{display:block;margin-top:3px;font-size:16px;line-height:1.45;color:#4A4A4A}
 .node.src{background:#000;color:#fff}.node.src span{color:#D0D0D0}
 /* the three product versions, two of them crossed out */
-.sec.dark{margin-inline:calc(50% - 50vw);padding-inline:max(var(--pad),calc(50vw - 800px + var(--pad)));background:#000;color:#fff;border:0}
+.sec.dark{margin-inline:calc(50% - 50vw);padding-inline:max(calc(var(--pad) + var(--sb,0px)/2),calc(50vw - 800px + var(--pad)));background:#000;color:#fff;border:0}
 .dark .eyebrow{color:#BDBDBD}
 .dark+.sec{border-top:0}
 .sec.dark .pts{grid-template-columns:minmax(0,1fr);gap:clamp(28px,3vw,44px)}
@@ -171,7 +171,7 @@ html{scroll-padding-top:72px}html.incase{scroll-padding-top:50px}
 
 /* chapter list: one row that stays under the menu */
 .side,.sidewrap{display:contents}
-.glass{position:sticky;top:var(--bar,79px);z-index:20;display:flex;gap:clamp(22px,2.4vw,40px);margin:clamp(40px,4.4vw,64px) calc(50% - 50vw) 0;padding:0 max(var(--pad),calc(50vw - 800px + var(--pad)));background:#fff;border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none}
+.glass{position:sticky;top:var(--bar,79px);z-index:20;display:flex;gap:clamp(22px,2.4vw,40px);margin:clamp(40px,4.4vw,64px) calc(50% - 50vw) 0;padding:0 max(calc(var(--pad) + var(--sb,0px)/2),calc(50vw - 800px + var(--pad)));background:#fff;border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none}
 .glass::-webkit-scrollbar{display:none}
 .navlink{flex:none;gap:8px;min-height:56px;padding:0;border:0;border-bottom:3px solid transparent;color:var(--grey);white-space:nowrap}
 .navlink .px{min-width:0}
@@ -239,9 +239,9 @@ html{scroll-padding-top:72px}html.incase{scroll-padding-top:50px}
 <main>
 <section class="view" id="v-home" aria-label="Work and about"><div class="work" id="work"><div class="wrap"><h2 class="lab">Work</h2><div class="tiles">
 <a class="tile big" href="#tba" style="background:#48C7AA"><img src="img/tba-hyper.webp" width="2000" height="933" alt="TBA on desktop: the Hyper channel in mint green, playing Eartheater, Scripture"><span><span class="tn">TBA</span><span class="tm">Music television, 2026, in progress</span><span class="tr">8 channels, 1,607 hand-picked videos, live</span></span></a>
-<a class="tile" href="#fma" style="background:#FF5CA8"><img src="img/flashcard.png" alt="A generated flashcard, ready to edit and save"><span><span class="tn">Flashcard Maker for Anki</span><span class="tr">3 versions, 1 designer, and a demo you can try</span><span class="tm">Browser extension, 2022&ndash;25</span></span></a>
-<a class="tile" href="#allmyhomes" style="background:#FFD33D"><img src="img/a-final.png" alt="The energy efficiency section on a laptop and a phone"><span><span class="tn">allmyhomes</span><span class="tr">2 features, from idea to release</span><span class="tm">Web platform, 2022</span></span></a>
-<a class="tile" href="#kiron" style="background:#8CB8FF"><img src="img/k-register.png" alt="The registration page on a laptop and a phone"><span><span class="tn">Kiron Campus</span><span class="tr">30% more registrations, and no more 14-day wait</span><span class="tm">Learning platform, 2018&ndash;19</span></span></a>
+<a class="tile" href="#fma" style="background:#FF5CA8"><img src="img/flashcard.png" width="1238" height="1058" alt="A generated flashcard, ready to edit and save"><span><span class="tn">Flashcard Maker for Anki</span><span class="tr">3 versions, 1 designer, and a demo you can try</span><span class="tm">Browser extension, 2022&ndash;25</span></span></a>
+<a class="tile" href="#allmyhomes" style="background:#FFD33D"><img src="img/a-final.png" width="2000" height="1240" alt="The energy efficiency section on a laptop and a phone"><span><span class="tn">allmyhomes</span><span class="tr">2 features, from idea to release</span><span class="tm">Web platform, 2022</span></span></a>
+<a class="tile" href="#kiron" style="background:#8CB8FF"><img src="img/k-register.png" width="2000" height="1211" alt="The registration page on a laptop and a phone"><span><span class="tn">Kiron Campus</span><span class="tr">30% more registrations, and no more 14-day wait</span><span class="tm">Learning platform, 2018&ndash;19</span></span></a>
 <a class="tile ink" href="#jobs" style="background:#000"><span class="nums"><b>260+</b><i>listings judged</i><b>2</b><i>searches a day, by itself</i><b>0</b><i>applications sent without me</i></span><span><span class="tn">Job hunt system</span><span class="tm">Agent workflow, 2026, in progress</span></span></a>
 </div></div></div>
 <div class="about" id="about"><div class="wrap"><h2 class="lab">About</h2>
@@ -313,7 +313,11 @@ route();
 /* Chapter list: marks the chapter on screen */
 (() => {
   const bar = document.querySelector('.bar');
-  new ResizeObserver(() => document.documentElement.style.setProperty('--bar', bar.offsetHeight + 'px')).observe(bar);
+  new ResizeObserver(() => {
+    const root = document.documentElement;
+    root.style.setProperty('--bar', bar.offsetHeight + 'px');
+    root.style.setProperty('--sb', Math.max(0, innerWidth - root.clientWidth) + 'px');   // scrollbar width
+  }).observe(bar);
   let due = false, was = null;
   function mark(){
     due = false;
