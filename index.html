@@ -1141,14 +1141,14 @@ button.kbtn{cursor:pointer}button.kbtn:hover{background:#FFC766}button.kbtn:acti
 .view.page:has(.ho){padding-top:0}
 .ho{position:relative;isolation:isolate;overflow:hidden;margin:0 calc(50% - 50vw) clamp(40px,4.4vw,64px);background:var(--hb);color:var(--hc)}
 .ho svg{display:block;flex:none}.ho :is(.bgx,.stg) *{box-sizing:border-box}
-.hin{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:center;max-width:1600px;min-height:clamp(600px,calc(100svh - 150px),840px);margin:0 auto;padding:clamp(36px,4vw,56px) var(--pad) calc(clamp(36px,4vw,56px) + var(--foot,0px));box-sizing:border-box}
+.hin{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:center;max-width:calc(1600px + var(--sb,0px));min-height:clamp(600px,calc(100svh - 150px),840px);margin:0 auto;padding:clamp(36px,4vw,56px) calc(var(--pad) + var(--sb,0px)/2) calc(clamp(36px,4vw,56px) + var(--foot,0px));box-sizing:border-box}
 .ho .proj{margin-bottom:0;font-size:clamp(50px,7.6vw,124px)}
 .tagl{margin:clamp(18px,1.8vw,28px) 0 0;max-width:20em;font-size:clamp(21px,2vw,30px);font-weight:500;line-height:1.3;letter-spacing:-.035em;text-wrap:balance}
 .hm{display:flex;flex-wrap:wrap;gap:16px clamp(28px,3vw,48px);margin:clamp(26px,3vw,46px) 0 0}.hm dt{font-size:17px}.hm dd{margin:4px 0 0;font-size:19px;font-weight:600;line-height:1.35;letter-spacing:-.025em}.ho .wip::before{background:currentColor}
 .hc{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(26px,2.8vw,42px)}#v-setlister .hc .ctas{margin:0}.hc .ctanote{flex-basis:100%;margin:0;color:inherit}
 .view .ho .cta,#v-setlister .ho .cta{margin-top:0;background:var(--hc);color:var(--hb);box-shadow:none}.view .ho .cta:hover,#v-setlister .ho .cta:hover{background:var(--hc);color:var(--hb);text-decoration:underline;text-underline-offset:.2em}#v-setlister .ho .cta.two{background:none;color:var(--hc);box-shadow:inset 0 0 0 2px var(--hc)}
 .ho a:focus-visible,.ho button:focus-visible{outline:3px solid var(--hc);outline-offset:3px}
-.ho .calm{position:absolute;z-index:3;right:max(var(--pad),calc(50vw - 800px + var(--pad)));bottom:calc(8px + var(--foot,0px));padding:8px 12px;margin-right:-12px;background:var(--hb);color:inherit;transition:background .25s}.ho .calm:hover{color:inherit}
+.ho .calm{position:absolute;z-index:3;right:max(calc(var(--pad) + var(--sb,0px)/2),calc(50vw - 800px + var(--pad)));bottom:calc(8px + var(--foot,0px));padding:8px 12px;margin-right:-12px;background:var(--hb);color:inherit;transition:background .25s}.ho .calm:hover{color:inherit}
 .bgx{position:absolute;inset:0;container-type:inline-size;z-index:0}.bgx>div{position:absolute;inset:0;font-size:1cqw}
 .stg{position:relative;justify-self:end;width:min(100% + var(--pad),calc((100svh - 190px)*1.19),940px);min-width:min(100%,600px);aspect-ratio:100/84;margin-right:calc(-1*var(--pad));container-type:inline-size}.stg>div{position:absolute;inset:0;font-size:1cqw;line-height:1.2;letter-spacing:0}
 .ho:not(.go) :is(.bgx,.stg) *{animation-play-state:paused!important}
